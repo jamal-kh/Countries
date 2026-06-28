@@ -1,5 +1,8 @@
+/* eslint-disable react/prop-types */
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import React, { useState } from "react";
+import  { useState } from "react";
+
+const Regions = ["", "Africa", "Americas", "Asia", "Europe", "Oceania"];
 
 const OptionBar = ({ onSelectRegion }) => {
   const [isExpend, setIsExpend] = useState(false);
@@ -25,7 +28,7 @@ const OptionBar = ({ onSelectRegion }) => {
         aria-expanded={isExpend}
       >
         <ul>
-          {["", "Africa", "Americas", "Asia", "Europe", "Oceania"].map((region) => (
+          {Regions.map((region) => (
             <li
               key={region}
               data-value={region}

@@ -1,23 +1,19 @@
 import { LightModeOutlined, DarkModeOutlined } from "@mui/icons-material";
-import React, { useState } from "react";
+import { useTheme } from "../../context/ThemeContext";
 
 const Header = () => {
-  const [darkMode, setDarkMode] = useState(false);
 
-  const toggleDarkMode = () => {
-    setDarkMode(prevMode => !prevMode);
-    document.body.classList.toggle('dark-mode');
-  };
+  const { theme, toggleTheme } = useTheme();
+
+
 
   return (
-    <nav>
-      <section className="nav-bar">
+    <nav className="nav-bar">
         <h2>Where in the world?</h2>
-        <button className="mode-btn" id="modeBtn" onClick={toggleDarkMode}>
-          {darkMode ? <LightModeOutlined /> : <DarkModeOutlined />}
-          <p>{darkMode ? "Light Mode" : "Dark Mode"}</p>
+        <button className="mode-btn" id="modeBtn" onClick={toggleTheme}>
+          {theme === "Dark" ? <LightModeOutlined /> : <DarkModeOutlined />}
+          <p>{theme === "Dark" ? "Light Mode" : "Dark Mode"}</p>
         </button>
-      </section>
     </nav>
   );
 };

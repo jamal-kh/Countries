@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 import Input from "../../component/input/Input";
 import OptionBar from "../../component/optionBar/OptionBar";
 import Card from "../../component/card/Card";
@@ -26,10 +26,10 @@ const Home = () => {
 
   useEffect(() => {
     filterCountries();
-  }, [countryList, region, searchTerm]);
+  }, [countryList, filterCountries, region, searchTerm]);
 
   return (
-    <div>
+    <div className="page-body">
       <section className="header">
         <Input onSearch={setSearchTerm} />
         <OptionBar onSelectRegion={setRegion} />

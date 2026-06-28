@@ -6,13 +6,13 @@ import CountryPage from "./Pages/counrty/CountryPage";
 
 const App = () => {
   return (
-    <Router>
-      <Nav />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/country/:countryFlag" element={<CountryPage />} /> 
-      </Routes>
-    </Router>
+      <Router>
+        <Nav />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/country/:countryFlag" element={<CountryPage />} />
+        </Routes>
+      </Router>
   );
 };
 
